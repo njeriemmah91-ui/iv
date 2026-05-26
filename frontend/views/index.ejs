@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MindBloom – Mental Wellness</title>
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+<%- include('partials/nav') %>
+
+<main class="page">
+  <section class="hero fade-up">
+    <span class="greeting">🌿 Your Daily Check-in</span>
+    <h1>How are you feeling<br><em>today?</em></h1>
+    <p>Take a moment to pause, reflect, and check in with yourself.</p>
+  </section>
+
+  <div class="card fade-up" style="margin-bottom:1.5rem">
+    <h2>Log Your Mood</h2>
+    <div class="mood-grid">
+      <button class="mood-btn" data-emoji="😊" data-label="Happy">
+        <span class="emoji">😊</span><span class="label">Happy</span><span class="sub">Joyful</span>
+      </button>
+      <button class="mood-btn" data-emoji="😔" data-label="Sad">
+        <span class="emoji">😔</span><span class="label">Sad</span><span class="sub">Down</span>
+      </button>
+      <button class="mood-btn" data-emoji="😌" data-label="Calm">
+        <span class="emoji">😌</span><span class="label">Calm</span><span class="sub">At peace</span>
+      </button>
+      <button class="mood-btn" data-emoji="😣" data-label="Stressed">
+        <span class="emoji">😣</span><span class="label">Stressed</span><span class="sub">Overwhelmed</span>
+      </button>
+      <button class="mood-btn" data-emoji="😤" data-label="Angry">
+        <span class="emoji">😤</span><span class="label">Angry</span><span class="sub">Frustrated</span>
+      </button>
+      <button class="mood-btn" data-emoji="😴" data-label="Tired">
+        <span class="emoji">😴</span><span class="label">Tired</span><span class="sub">Low energy</span>
+      </button>
+    </div>
+    <div class="mood-note-row">
+      <input type="text" id="mood-note" placeholder="Add a note (optional)…" maxlength="120" />
+      <button class="btn btn-primary" id="save-mood-btn">Save Mood</button>
+    </div>
+
+    <div id="mood-suggestion" class="card fade-up mood-suggestion" style="display:none; margin-top:1rem;">
+      <h3 id="mood-suggestion-title">Suggested music for your mood</h3>
+      <p id="mood-suggestion-track" class="suggestion-track"></p>
+      <p id="mood-suggestion-desc" style="margin-bottom:1rem; color: var(--charcoal);"></p>
+      <div class="mood-suggestion-actions">
+        <a id="mood-suggestion-link" class="btn btn-primary" href="#" target="_blank" rel="noreferrer">Listen now</a>
+        <a href="/music" class="btn btn-ghost">Browse more</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="quote-card fade-up">
+      <p class="quote-text" id="quote-text">Loading your daily quote…</p>
+      <p class="quote-author" id="quote-author">— Wisdom</p>
+    </div>
+    <div class="card fade-up" style="display:flex;flex-direction:column;gap:0.75rem;justify-content:center">
+      <h3>Quick Links</h3>
+      <a href="/journal" class="btn btn-ghost" style="width:100%;justify-content:center">📝 Write in Journal</a>
+      <a href="/history" class="btn btn-ghost" style="width:100%;justify-content:center">📊 View Mood History</a>
+      <a href="/music" class="btn btn-ghost" style="width:100%;justify-content:center">🎵 Relax with Music</a>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>
+<div id="toast"></div>
+<script src="/js/app.js"></script>
+<script>
+  const quotes = [
+    { text: "You don't have to control your thoughts. You just have to stop letting them control you.", author: "Dan Millman" },
+    { text: "Happiness is not something ready-made. It comes from your own actions.", author: "Dalai Lama" },
+    { text: "The present moment is the only moment available to us, and it is the door to all moments.", author: "Thich Nhat Hanh" },
+    { text: "Within you, there is a stillness and a sanctuary to which you can retreat at any time.", author: "Hermann Hesse" },
+    { text: "You are allowed to be both a masterpiece and a work in progress simultaneously.", author: "Sophia Bush" },
+    { text: "Breathe. You are exactly where you need to be.", author: "Unknown" },
+    { text: "Almost everything will work again if you unplug it for a few minutes, including you.", author: "Anne Lamott" },
+  ];
+  const today = quotes[new Date().getDay() % quotes.length];
+  document.getElementById('quote-text').textContent = today.text;
+  document.getElementById('quote-author').textContent = `— ${today.author}`;
+</script>
+</body>
+</html>

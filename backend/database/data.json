@@ -1,0 +1,28 @@
+{
+  "moods": [
+    {
+      "id": 1,
+      "emoji": "😊",
+      "label": "Happy",
+      "note": "",
+      "created_at": "2026-05-21T09:18:11.205Z"
+    },
+    {
+      "id": 2,
+      "emoji": "😊",
+      "label": "Happy",
+      "note": "",
+      "created_at": "2026-05-21T09:31:42.905Z"
+    },
+    {
+      "id": 3,
+      "emoji": "😔",
+      "label": "Sad",
+      "note": "",
+      "created_at": "2026-05-26T07:15:15.332Z"
+    }
+  ],
+  "journal_entries": [],
+  "nextMoodId": 4,
+  "nextJournalId": 1
+}
